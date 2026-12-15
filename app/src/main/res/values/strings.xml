@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Shimbashi Clean</string>
+    <string name="hotel_name">the b shimbashi tokyo</string>
+    <string name="default_cleaner_name">マフムド</string>
+    <string name="nav_daily">Harian</string>
+    <string name="nav_stats">Statistik</string>
+    <string name="nav_export">Ekspor</string>
+    <string name="auth_title">the b shimbashi tokyo</string>
+    <string name="auth_subtitle">Rekap Pembersihan Kamar Housekeeper</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="sign_out">Keluar Akun</string>
+    <string name="add_record">Catat Kamar</string>
+    <string name="edit_record">Edit Catatan Kamar</string>
+    <string name="export_save_excel">Simpan File Excel (.xlsx)</string>
+    <string name="export_share_excel">Bagikan File Excel (.xlsx)</string>
+</resources>

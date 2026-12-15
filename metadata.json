@@ -1,0 +1,6 @@
+{
+  "name": "Shimbashi Clean",
+  "description": "Aplikasi rekap pembersihan kamar harian hingga bulanan untuk housekeeper di hotel the b shimbashi tokyo dengan grafik statistik dan ekspor Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

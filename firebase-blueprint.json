@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Housekeeper profile and default settings for the logged-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the housekeeper."
+        },
+        "cleanerName": {
+          "type": "string",
+          "description": "Cleaner name in katakana (default: マフムド)."
+        },
+        "hotelName": {
+          "type": "string",
+          "description": "Hotel workplace name (default: the b shimbashi tokyo)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "cleanerName", "hotelName", "createdAt", "updatedAt"]
+    },
+    "CleaningLog": {
+      "title": "CleaningLog",
+      "description": "A daily hotel room cleaning log entry with real-time timestamp and cleaning type.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the housekeeper."
+        },
+        "cleanerName": {
+          "type": "string",
+          "description": "Cleaner name in katakana (e.g., マフムド)."
+        },
+        "hotelName": {
+          "type": "string",
+          "description": "Hotel name (the b shimbashi tokyo)."
+        },
+        "cleaningType": {
+          "type": "string",
+          "enum": ["ダイ", "ション", "簡易"],
+          "description": "Type of room cleaning."
+        },
+        "roomCount": {
+          "type": "integer",
+          "description": "Number of rooms cleaned in this log entry (1-200)."
+        },
+        "roomNumber": {
+          "type": "string",
+          "description": "Optional room number (e.g., 508)."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local date key in YYYY-MM-DD format."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Local month key in YYYY-MM format matching dateKey prefix."
+        },
+        "loggedTimeText": {
+          "type": "string",
+          "description": "Real-time formatted time string (HH:mm:ss)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes for this cleaning entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the entry was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the entry was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "cleanerName",
+        "hotelName",
+        "cleaningType",
+        "roomCount",
+        "dateKey",
+        "monthKey",
+        "loggedTimeText",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores housekeeper profile preferences scoped to the authenticated user."
+    },
+    "/users/{userId}/cleaningLogs/{logId}": {
+      "schema": { "$ref": "#/entities/CleaningLog" },
+      "description": "Stores real-time daily room cleaning records for the authenticated housekeeper."
+    }
+  }
+}
